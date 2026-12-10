@@ -1,0 +1,33 @@
+{
+  "app": "Notion", "slug": "notion", "website": "https://www.notion.so",
+  "difficulty": "easy",
+  "difficultyWhy": "Public (OAuth) integrations can start authorizing users immediately; review only gates Marketplace listing.",
+  "summary": "A Notion public integration is an OAuth integration installable in any workspace. According to Notion's current docs, authorization can begin once client credentials and a redirect URI are configured, with no review needed. A security review is required only if you want to list it on the Marketplace.",
+  "time": { "handsOn": "About 30-60 minutes", "waiting": "None for OAuth use. Marketplace listing requires Notion's security review; no duration found in sources.", "waitingConfidence": "unknown" },
+  "approvalRequired": { "forDevelopment": "None", "forProduction": "None for use. Security review required only for Marketplace listing (optional)." },
+  "steps": [
+    { "title": "Create a public integration", "detail": "In Notion's integrations dashboard, create an integration and choose 'Any workspace' to make it a public OAuth integration.", "owner": "developer", "link": "https://www.notion.so/profile/integrations" },
+    { "title": "Set redirect URI and get credentials", "detail": "Configure the redirect URI and copy the OAuth client ID and secret to your server's secret store.", "owner": "developer", "link": "https://developers.notion.com/guides/get-started/authorization" },
+    { "title": "Implement the authorization flow", "detail": "Send users to the authorization URL, exchange the returned code for an access token on the server.", "owner": "agent", "link": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview" },
+    { "title": "Tell users to grant page access", "detail": "Users choose which pages to share during authorization. Plan UX for pages not shared.", "owner": "agent", "link": null },
+    { "title": "Optional: submit for Marketplace listing", "detail": "Save a draft listing, check Listings > Connections, then submit. Track status there; Notion emails reasons if not approved.", "owner": "developer", "link": "https://developers.notion.com/guides/get-started/publishing-integrations-to-notions-integration-gallery" }
+  ],
+  "requirements": ["Notion account that can create integrations", "Redirect URI", "Server-side secret storage", "For listing: complete listing details and pass Notion security review"],
+  "blockers": [
+    { "issue": "Conflicting docs about when the Authorization URL appears", "whatToDo": "An older page says it shows only after submitting for review; the newer docs say authorization can begin without submission. Trust the newer docs and test; fall back to Notion support if the URL is missing." },
+    { "issue": "Listing rejected", "whatToDo": "Read the rejection email, fix against the Connection Gallery best practices, resubmit." }
+  ],
+  "agentCanDo": ["Generate the OAuth flow code", "Draft listing details for the Marketplace", "Write user-facing instructions for sharing pages"],
+  "developerMustDo": ["Create the integration and copy credentials", "Submit the Marketplace listing if desired"],
+  "sources": [
+    { "title": "Public integrations overview (Notion Developers)", "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview", "kind": "official-docs" },
+    { "title": "Authorization (Notion Developers)", "url": "https://developers.notion.com/guides/get-started/authorization", "kind": "official-docs" },
+    { "title": "Publishing integrations to Notion's gallery", "url": "https://developers.notion.com/guides/get-started/publishing-integrations-to-notions-integration-gallery", "kind": "official-docs" }
+  ],
+  "evidence": {
+    "confirmedBySources": ["Public integration = OAuth integration installable in any workspace", "Authorization can start without Marketplace review", "Security review is required before Marketplace listing", "Rejections are emailed with explanation"],
+    "notTested": ["Did not create an integration or run the OAuth flow"],
+    "uncertain": ["Review duration unknown", "Older vs newer docs conflict about the Authorization URL timing"]
+  },
+  "lastChecked": "2026-12-09"
+}

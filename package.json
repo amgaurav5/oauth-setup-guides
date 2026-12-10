@@ -1,0 +1,8 @@
+{
+  "name": "oauth-setup-guides",
+  "version": "1.0.0",
+  "description": "Agent-generated, source-backed guides for setting up and getting approval for provider OAuth apps",
+  "type": "module",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

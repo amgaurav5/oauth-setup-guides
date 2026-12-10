@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OAuth setup guide</title><link rel="stylesheet" href="/style.css"></head><body><main id="app">Loading...</main>
+<script type="module">
+import {renderGuide} from '/render.js';
+const slug=location.pathname.split('/').pop();
+const r=await fetch('/api/guides/'+encodeURIComponent(slug));
+const app=document.getElementById('app');
+if(!r.ok){app.innerHTML='<p>Guide not found. <a href="/">Back</a></p>'}
+else{const g=await r.json();document.title=g.app+' OAuth setup guide';app.innerHTML=renderGuide(g)}
+</script></body></html>

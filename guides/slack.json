@@ -1,0 +1,36 @@
+{
+  "app": "Slack", "slug": "slack", "website": "https://slack.com",
+  "difficulty": "moderate",
+  "difficultyWhy": "Building and installing in your own workspace is easy; public distribution to customers' workspaces needs a Marketplace review for full listing, with a multi-stage queue and strict install-flow rules.",
+  "summary": "You can create a Slack app and OAuth-install it into workspaces you control right away. To make it publicly distributable and listed, Slack requires enabling public distribution, then a Marketplace (App Directory) review with a preliminary and a functional stage. Changing scopes after approval means resubmitting.",
+  "time": { "handsOn": "Hours to days for the app itself, plus preparation of listing assets, security and policy pages", "waiting": "No official number found in the sources reviewed. Queue position resets on each resubmission.", "waitingConfidence": "unknown" },
+  "approvalRequired": { "forDevelopment": "None: install to your own workspace", "forProduction": "Public distribution can be enabled by the developer; Marketplace listing requires Slack review" },
+  "steps": [
+    { "title": "Create the app and configure OAuth", "detail": "Create an app in the Slack developer portal, add the redirect URL(s) and request the minimum bot/user scopes you need.", "owner": "developer", "link": "https://api.slack.com/apps" },
+    { "title": "Implement OAuth v2 install flow", "detail": "Send users to slack.com/oauth/v2/authorize and exchange the code server-side. Use a state parameter. All OAuth redirect URLs must use SSL.", "owner": "agent", "link": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements/" },
+    { "title": "Enable public distribution", "detail": "Prerequisite for submitting to the App Directory. Follow Slack's guide to distributing apps publicly.", "owner": "developer", "link": "https://docs.slack.dev/app-management/distribution/" },
+    { "title": "Build the install landing page", "detail": "Directory apps must present a web page with a link to Slack's OAuth install flow, and that URL must HTTP 302 redirect to a fully qualified slack.com/oauth/v2/authorize URL.", "owner": "agent", "link": null },
+    { "title": "Submit for Marketplace review", "detail": "Review has a preliminary stage and a functional stage. The app must be fully functional, publicly available and installable. You agree to a security review.", "owner": "developer", "link": "https://docs.slack.dev/slack-marketplace/distributing-your-app-in-the-slack-marketplace" },
+    { "title": "Plan for changes after approval", "detail": "You cannot change configuration, features or scopes after approval without resubmitting for review.", "owner": "developer", "link": null }
+  ],
+  "requirements": ["Public distribution enabled", "SSL on all redirect URLs", "State parameter in OAuth flow for apps that connect private customer data", "For enterprise installs, verify the connecting user's account matches the enterprise customer's expected domain", "Compliance with Slack API Terms, Developer Policy and Brand Guidelines"],
+  "blockers": [
+    { "issue": "App category not eligible", "whatToDo": "Apps that export or back up message data are unsuitable, and workflow automations are currently not eligible for listing per the guidelines. Check eligibility before investing in listing assets." },
+    { "issue": "Review restarts after resubmission", "whatToDo": "Queue place resets on each resubmit, so finalize scopes and install flow before the first submission." },
+    { "issue": "Need to add a scope later", "whatToDo": "Requires resubmitting for review. Request only what you need up front." }
+  ],
+  "agentCanDo": ["Draft the install flow, landing page and scope justification", "Check the app against the published requirements checklist", "Prepare listing copy and policy pages"],
+  "developerMustDo": ["Create the app and enable public distribution in their Slack account", "Submit the listing and respond to reviewer feedback", "Agree to Slack's terms and security review"],
+  "sources": [
+    { "title": "Slack Marketplace app guidelines and requirements", "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements/", "kind": "official-policy" },
+    { "title": "Distributing your app in the Slack Marketplace", "url": "https://docs.slack.dev/slack-marketplace/distributing-your-app-in-the-slack-marketplace", "kind": "official-docs" },
+    { "title": "Slack Marketplace review guide", "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide", "kind": "official-docs" },
+    { "title": "OAuth app approval: Slack, Microsoft, Atlassian (WorkOS)", "url": "https://workos.com/blog/oauth-app-approval-slack-microsoft-atlassian", "kind": "community" }
+  ],
+  "evidence": {
+    "confirmedBySources": ["Public distribution is a prerequisite for App Directory review", "Install page must 302 redirect to slack.com/oauth/v2/authorize", "SSL on redirect URLs; state parameter for private customer data", "Two review stages; queue resets on resubmission", "Scope/config changes after approval need resubmission", "Slack does not do a code review (moment-in-time review)"],
+    "notTested": ["Did not create a Slack app or submit for review"],
+    "uncertain": ["Actual review duration: not stated in the sources reviewed", "Requirements are updated regularly; re-check before submitting"]
+  },
+  "lastChecked": "2026-12-09"
+}

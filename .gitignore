@@ -1,0 +1,4 @@
+.env
+guides/generated/
+node_modules/
+server.log

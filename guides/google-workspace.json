@@ -1,0 +1,36 @@
+{
+  "app": "Google (Gmail / Drive restricted scopes)", "slug": "google-workspace", "website": "https://developers.google.com",
+  "difficulty": "hard",
+  "difficultyWhy": "Restricted scopes (such as full Gmail or Drive read access) require OAuth verification and, if you store or transmit that data on servers, an annual third-party security assessment.",
+  "summary": "Google OAuth apps can be created instantly and used in testing mode, but production use with sensitive or restricted scopes needs verification. Restricted-scope verification can take several weeks, and apps that store or transmit restricted data on servers also need a CASA security assessment by an approved assessor, repeated at least every 12 months.",
+  "time": { "handsOn": "Days to prepare consent screen, privacy policy, scope justifications and demo video", "waiting": "Verification can take several weeks. CASA: one Google page cites 2-3 weeks for Tier 2 and 4-6 weeks for Tier 3, but that figure comes from a Google Health API page, so confirm it applies.", "waitingConfidence": "documented" },
+  "approvalRequired": { "forDevelopment": "None, but unverified apps are limited (100 new-user cap for sensitive/restricted scopes)", "forProduction": "OAuth verification; CASA security assessment as the final step for restricted scopes when data is stored or transmitted on servers" },
+  "steps": [
+    { "title": "Pick the narrowest scopes", "detail": "Scope choice decides your review path: non-sensitive, sensitive or restricted. Using narrower scopes can avoid the security assessment entirely.", "owner": "agent", "link": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification" },
+    { "title": "Configure the OAuth consent screen", "detail": "In Google Cloud Console, set app name, domain, privacy policy, authorized domains and the scopes you request.", "owner": "developer", "link": "https://console.cloud.google.com" },
+    { "title": "Prepare verification materials", "detail": "Scope justifications and a demo video of the OAuth flow and how each scope is used. Draft them with the agent; record and submit yourself.", "owner": "agent", "link": null },
+    { "title": "Submit for verification", "detail": "Complete all other verification requirements first. The security assessment is the final step of restricted-scope review, and Google Trust and Safety tells you when to start it.", "owner": "developer", "link": "https://support.google.com/cloud/answer/13463817" },
+    { "title": "Complete the CASA security assessment (if required)", "detail": "Based on OWASP ASVS, run by a Google-approved assessor. Tier depends on user count, scopes and other signals. Fees paid to the assessor; one Google page cites $500 to $4,500 USD.", "owner": "developer", "link": "https://support.google.com/cloud/answer/13465431" },
+    { "title": "Re-verify yearly", "detail": "Reverification and a new assessment are needed at least every 12 months after the Letter of Assessment approval date; adding a restricted scope may trigger reassessment.", "owner": "developer", "link": null }
+  ],
+  "requirements": ["Verified domain, privacy policy and consent screen", "Scope justifications and demo video", "For restricted scopes with server-side storage: CASA assessment by an approved assessor", "Budget for assessor fees"],
+  "blockers": [
+    { "issue": "100 new-user cap reached", "whatToDo": "If sensitive/restricted-scope requests go out before verification, the cap can eventually exhaust and Google sign-in is disabled for your users. Start verification early." },
+    { "issue": "CASA assessment cost and delay", "whatToDo": "Reduce scope to non-restricted where possible, or avoid storing/transmitting restricted data on your servers if your design allows." },
+    { "issue": "Added a scope after approval", "whatToDo": "May require reassessment if it was not covered by your prior assessment." }
+  ],
+  "agentCanDo": ["Map your features to the narrowest Google scopes", "Draft scope justifications, privacy policy points and a demo script", "Prepare a CASA readiness checklist"],
+  "developerMustDo": ["Own the Google Cloud project and submit verification", "Record the demo video", "Engage and pay the CASA assessor and keep the yearly cycle"],
+  "sources": [
+    { "title": "Restricted scope verification (Google for Developers)", "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification", "kind": "official-docs" },
+    { "title": "Security Assessment (Google Cloud Help)", "url": "https://support.google.com/cloud/answer/13465431", "kind": "official-docs" },
+    { "title": "OAuth verification FAQ (Google Cloud Help)", "url": "https://support.google.com/cloud/answer/13463817", "kind": "official-docs" },
+    { "title": "App verification (Google Health API)", "url": "https://developers.google.com/health/app-verification", "kind": "official-docs" }
+  ],
+  "evidence": {
+    "confirmedBySources": ["Restricted-scope verification can take several weeks", "CASA is required when restricted data is stored or transmitted on servers; it is the final step", "Annual reassessment", "100 new-user cap for unverified apps with sensitive/restricted scopes"],
+    "notTested": ["Did not create a Cloud project or submit verification"],
+    "uncertain": ["CASA tier timeline and fee range come from a Google Health API page; may not apply to every product", "Exact verification duration varies; no guaranteed SLA found"]
+  },
+  "lastChecked": "2026-12-09"
+}

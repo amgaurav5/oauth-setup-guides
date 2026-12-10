@@ -1,0 +1,33 @@
+{
+  "app": "GitHub", "slug": "github", "website": "https://github.com",
+  "difficulty": "easy",
+  "difficultyWhy": "Registering an OAuth app is a self-serve form with no review queue; the main friction is organization-level access policies.",
+  "summary": "GitHub OAuth Apps are registered in Developer settings and work immediately for any user. There is no marketplace-style review for basic OAuth use. Organizations can restrict third-party apps, so some users will need an org owner to approve your app.",
+  "time": { "handsOn": "About 10-20 minutes", "waiting": "None for registration. Org owner approval is per customer organization and as fast as that owner responds.", "waitingConfidence": "documented" },
+  "approvalRequired": { "forDevelopment": "None", "forProduction": "None from GitHub for a plain OAuth App. Listing on GitHub Marketplace is optional and has its own review." },
+  "steps": [
+    { "title": "Decide: OAuth App or GitHub App", "detail": "OAuth Apps act as the user with broad scopes. GitHub Apps have fine-grained permissions and are GitHub's recommended model for new integrations. Pick GitHub App if you need repo-level least privilege.", "owner": "developer", "link": null },
+    { "title": "Register the app", "detail": "Settings > Developer settings > OAuth Apps > New OAuth App. Fill in name, homepage URL and the Authorization callback URL.", "owner": "developer", "link": "https://github.com/settings/developers" },
+    { "title": "Copy client ID and generate a client secret", "detail": "Store the secret in your server-side secret store only. Never ship it to a browser or commit it.", "owner": "developer", "link": null },
+    { "title": "Implement the authorization code flow", "detail": "Redirect to the authorize URL with client_id, scope and a random state value; exchange the returned code for a token server-side.", "owner": "agent", "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps" },
+    { "title": "Handle organization restrictions", "detail": "If a user's org has OAuth App access restrictions, the org's owner must approve your app before it can read org data. Prepare a short message users can forward to their owner.", "owner": "developer", "link": null }
+  ],
+  "requirements": ["A GitHub account to own the app (personal or organization)", "HTTPS callback URL for production", "Server-side place to keep the client secret"],
+  "blockers": [
+    { "issue": "Org data not visible after user authorizes", "whatToDo": "The org likely restricts third-party OAuth apps. Ask an org owner to approve the app under the organization's third-party access settings." },
+    { "issue": "Scopes too broad for security-conscious customers", "whatToDo": "Consider a GitHub App with fine-grained permissions instead of classic OAuth scopes." },
+    { "issue": "Callback URL mismatch error", "whatToDo": "The redirect URI must match the registered callback URL; check scheme, host, port and path. Docs describe multiple callback URLs and an optional wildcard setting that should stay off unless you control all subdomains." }
+  ],
+  "agentCanDo": ["Draft the app name, description and callback URL values", "Generate the authorization-flow code and scope recommendations", "Write the org-owner approval request message"],
+  "developerMustDo": ["Log in and submit the registration form", "Copy and store the client secret", "Get org-owner approvals from customers where required"],
+  "sources": [
+    { "title": "About the user authorization callback URL (GitHub Docs)", "url": "https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/about-the-user-authorization-callback-url", "kind": "official-docs" },
+    { "title": "Authorizing OAuth Apps (GitHub Docs)", "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps", "kind": "official-docs" }
+  ],
+  "evidence": {
+    "confirmedBySources": ["Callback URL is set at registration; multiple callback URLs and an optional wildcard setting are documented for GitHub Apps and the docs warn about wildcard risk"],
+    "notTested": ["Did not register a real OAuth app", "Did not test org-restriction approval flow end to end"],
+    "uncertain": ["Exact current menu labels for classic OAuth App registration: the only step-by-step page found was an old Enterprise Server 2.20 guide", "No-review claim and org approval behavior come from general knowledge of GitHub plus docs; re-check the current OAuth App docs"]
+  },
+  "lastChecked": "2026-12-09"
+}

@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OAuth app setup guides</title><link rel="stylesheet" href="/style.css"></head><body><main>
+<h1>OAuth app setup guides</h1>
+<p class="mut">Know how hard it is, how long it takes, and what to do next before you build. Look up an app, or ask the agent to research one live.</p>
+<form id="f"><input id="q" placeholder="App name or website, e.g. Zoom or linear.app" maxlength="200" required><button id="b">Generate guide</button></form>
+<p id="msg" class="mut"></p>
+<h2>Library</h2><div id="list" class="grid"></div>
+<script type="module">
+import {esc} from '/render.js';
+const list=document.getElementById('list'),msg=document.getElementById('msg'),b=document.getElementById('b');
+async function load(){const r=await (await fetch('/api/guides')).json();
+ list.innerHTML=r.map(g=>`<a class="card" href="/g/${esc(g.slug)}"><b>${esc(g.app)}</b><span class="badge ${esc(g.difficulty)}">${esc(g.difficulty)}</span>${g.origin==='generated'?'<span class="tag">live</span>':''}<p class="mut">${esc(g.summary).slice(0,120)}...</p></a>`).join('')}
+load();
+document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();b.disabled=true;msg.className='mut';
+ msg.textContent='Agent is searching official docs and writing the guide. This takes up to a minute...';
+ try{const r=await fetch('/api/generate',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({query:document.getElementById('q').value})});
+  const d=await r.json();if(!r.ok)throw new Error(d.error);location.href='/g/'+d.slug}
+ catch(err){msg.className='err';msg.textContent=err.message}finally{b.disabled=false}});
+</script></main></body></html>
